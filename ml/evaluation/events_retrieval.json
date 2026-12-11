@@ -1,0 +1,10 @@
+[
+  {"id":"e01", "question":"List all venues in each city", "tables":["venues"]},
+  {"id":"e02", "question":"List all attendees and their email", "tables":["attendees"]},
+  {"id":"e03", "question":"List the staff names", "tables":["staff"]},
+  {"id":"e04", "question":"Show registrations for each event", "tables":["registrations","events"]},
+  {"id":"e05", "question":"Show the attendee names for each event", "tables":["attendees","registrations","events"]},
+  {"id":"e06", "question":"Show the venue name for each event", "tables":["venues","events"]},
+  {"id":"e07", "question":"Show the ticket price for each registration", "tables":["tickets","registrations"]},
+  {"id":"e08", "question":"List the venue city for each attendee", "tables":["venues","events","registrations","attendees"]}
+]

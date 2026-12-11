@@ -1,0 +1,122 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: sales
+      POSTGRES_USER: sales_admin
+      POSTGRES_PASSWORD: local_admin
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - sales_data:/var/lib/postgresql/data
+      - ./database/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sales_admin -d sales"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  web:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://sales_reader:local_reader@db:5432/sales
+      OLLAMA_BASE_URL: http://host.docker.internal:11434
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "127.0.0.1:8000:8000"
+  eval_base:
+    image: postgres:16
+    profiles: [eval]
+    environment:
+      POSTGRES_DB: sales
+      POSTGRES_USER: sales_admin
+      POSTGRES_PASSWORD: local_admin
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - eval_base_data:/var/lib/postgresql/data
+      - ./database/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sales_admin -d sales"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  eval_stress:
+    image: postgres:16
+    profiles: [eval]
+    environment:
+      POSTGRES_DB: sales
+      POSTGRES_USER: sales_admin
+      POSTGRES_PASSWORD: local_admin
+    ports:
+      - "127.0.0.1:5434:5432"
+    volumes:
+      - eval_stress_data:/var/lib/postgresql/data
+      - ./database/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+      - ./database/eval_extra.sql:/docker-entrypoint-initdb.d/02-extra.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sales_admin -d sales"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  eval_events:
+    image: postgres:16
+    profiles: [eval]
+    environment:
+      POSTGRES_DB: events
+      POSTGRES_USER: events_admin
+      POSTGRES_PASSWORD: local_admin
+    ports:
+      - "127.0.0.1:5436:5432"
+    volumes:
+      - eval_events_data:/var/lib/postgresql/data
+      - ./database/events_init.sql:/docker-entrypoint-initdb.d/01-events.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U events_admin -d events"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  eval_edges:
+    image: postgres:16
+    profiles: [eval]
+    environment:
+      POSTGRES_DB: sales
+      POSTGRES_USER: sales_admin
+      POSTGRES_PASSWORD: local_admin
+    ports:
+      - "127.0.0.1:5435:5432"
+    volumes:
+      - eval_edges_data:/var/lib/postgresql/data
+      - ./database/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+      - ./database/eval_edges.sql:/docker-entrypoint-initdb.d/02-edges.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sales_admin -d sales"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  eval_spider:
+    image: postgres:16
+    profiles: [eval]
+    environment:
+      POSTGRES_DB: spider
+      POSTGRES_USER: spider_admin
+      POSTGRES_PASSWORD: local_admin
+    ports:
+      - "127.0.0.1:5437:5432"
+    volumes:
+      - eval_spider_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U spider_admin -d spider"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+volumes:
+  sales_data:
+  eval_base_data:
+  eval_stress_data:
+  eval_edges_data:
+  eval_events_data:
+  eval_spider_data:

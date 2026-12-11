@@ -1,0 +1,14 @@
+{
+  "schema": "sales",
+  "tables": ["categories", "customers", "order_items", "orders", "payments", "products", "refunds"],
+  "definitions": "definitions.md",
+  "annotations": {
+    "categories": {"description": "Product categories", "aliases": ["category", "categories"]},
+    "customers": {"description": "People who place orders", "aliases": ["customer", "buyer", "buyers"]},
+    "order_items": {"description": "Line items on orders; quantity and unit price determine gross sales", "aliases": ["units sold", "gross sales", "revenue", "order value"], "requires": ["orders"]},
+    "orders": {"description": "Customer orders with order date and completion status", "aliases": ["order", "purchase", "completed", "cancelled"]},
+    "payments": {"description": "Payments received for orders", "aliases": ["payment", "cash received"], "columns": {"paid_at": "Date the payment was received"}},
+    "products": {"description": "Products for sale", "aliases": ["product", "products"]},
+    "refunds": {"description": "Refunds issued on orders", "aliases": ["refund", "refunded"], "columns": {"refunded_at": "Date the refund was issued"}}
+  }
+}

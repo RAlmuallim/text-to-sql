@@ -1,0 +1,4184 @@
+{
+  "model": "qwen2.5-coder:7b",
+  "schema_mode": "full",
+  "generation_mode": "direct",
+  "attempts": 3,
+  "split": "all",
+  "seed": 42,
+  "replayed_from_sha256": null,
+  "generated_at_utc": "2026-12-11T11:19:34.729802+00:00",
+  "fixture_sha256_before": [
+    "df1fab0700f7f94b7b74e38049da800faf44dd9b90fb8981baa03cd433023f95",
+    "1b7edf984041c1b130dad7836c6bcc53f546db16030a6ea8537494d92d8c5d8d",
+    "c71ef5fbb8f80bc3ccaac0b46b3627e4ba11ee631643db384512d09464a8e9f7"
+  ],
+  "fixture_sha256_after": [
+    "df1fab0700f7f94b7b74e38049da800faf44dd9b90fb8981baa03cd433023f95",
+    "1b7edf984041c1b130dad7836c6bcc53f546db16030a6ea8537494d92d8c5d8d",
+    "c71ef5fbb8f80bc3ccaac0b46b3627e4ba11ee631643db384512d09464a8e9f7"
+  ],
+  "fixtures_unchanged": true,
+  "source_sha256": {
+    "evaluate.py": "b5a63cb1206977d4fbf16e68e3259bac0486bb7e8bbeb7d7ed19c4029d10d42f",
+    "definitions.md": "dcfbb3f5c545fc6231ffdc17ca8fe5cd2be3ed405c2cd3b73effc34ecb7e93f9",
+    "sales_config.json": "5dc7cbc04e2eccc0d56f0dbb4aa492eec3cc1610f19f6261c44315684ba03a21",
+    "config.py": "5e05738e1371d02ef42fda65040e0eb0756fac7b03850085ff7413ba23cb4257",
+    "generator.py": "525af8edd1763e08befb3cdacf2396fdb9c54b43fbc2cca2ca4578e132931881",
+    "retrieval.py": "487524b2c842e99b9ac6e39dc48759851e15ce869e8865c89c8be132780ef1f1",
+    "schema.py": "296003a823f7a5d84c7cd6203058cc8c09dc4d816b0dedc1b276199c2a68d23c",
+    "executor.py": "c82587e42d00b778f21d59a2e8dbdd5b19656771d6552ff046956ee58dbea0f7",
+    "toolkit.py": "5be2b9f1927e717eb06a375ffb1b4a786c11f86aff122113bc46eb62f80f76b3"
+  },
+  "dataset_sha256": "573b8199bceb176170d33855f1c8e67a54df086cb820ed77755b4db75e039011",
+  "fixture_count": 3,
+  "total": 28,
+  "counts": {
+    "correct": 20,
+    "incorrect": 8
+  },
+  "accuracy": 0.7142857142857143,
+  "by_category": {
+    "aggregation": {
+      "correct": 3,
+      "total": 5
+    },
+    "dates": {
+      "correct": 3,
+      "total": 5
+    },
+    "filters": {
+      "correct": 3,
+      "total": 3
+    },
+    "joins": {
+      "correct": 2,
+      "total": 5
+    },
+    "ranking": {
+      "correct": 5,
+      "total": 5
+    },
+    "refunds": {
+      "correct": 4,
+      "total": 5
+    }
+  },
+  "retrieval_complete": null,
+  "retrieval_table_precision": null,
+  "retrieval_table_recall": null,
+  "records": [
+    {
+      "id": "c01",
+      "question": "List customer names and cities, ordered by customer id.",
+      "category": "filters",
+      "difficulty": "easy",
+      "reference_sql": "SELECT name, city FROM sales.customers ORDER BY id",
+      "retrieved_tables": [],
+      "required_tables": [
+        "customers"
+      ],
+      "sql": "SELECT name, city FROM sales.customers ORDER BY id",
+      "assumptions": [],
+      "clarification": null,
+      "tool_calls": [],
+      "repairs": [],
+      "fixture_matches": [
+        true,
+        true,
+        true
+      ],
+      "comparisons": [
+        {
+          "match": true,
+          "actual": {
+            "columns": [
+              "name",
+              "city"
+            ],
+            "rows": [
+              [
+                "Aisha",
+                "Riyadh"
+              ],
+              [
+                "Omar",
+                "Jeddah"
+              ],
+              [
+                "Sara",
+                "Riyadh"
+              ]
+            ],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "name",
+              "city"
+            ],
+            "rows": [
+              [
+                "Aisha",
+                "Riyadh"
+              ],
+              [
+                "Omar",
+                "Jeddah"
+              ],
+              [
+                "Sara",
+                "Riyadh"
+              ]
+            ],
+            "truncated": false
+          }
+        },
+        {
+          "match": true,
+          "actual": {
+            "columns": [
+              "name",
+              "city"
+            ],
+            "rows": [
+              [
+                "Aisha",
+                "Riyadh"
+              ],
+              [
+                "Omar",
+                "Jeddah"
+              ],
+              [
+                "Sara",
+                "Riyadh"
+              ],
+              [
+                "Mona",
+                "Dammam"
+              ],
+              [
+                "Faris",
+                "Jeddah"
+              ],
+              [
+                "Leila",
+                "Dammam"
+              ]
+            ],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "name",
+              "city"
+            ],
+            "rows": [
+              [
+                "Aisha",
+                "Riyadh"
+              ],
+              [
+                "Omar",
+                "Jeddah"
+              ],
+              [
+                "Sara",
+                "Riyadh"
+              ],
+              [
+                "Mona",
+                "Dammam"
+              ],
+              [
+                "Faris",
+                "Jeddah"
+              ],
+              [
+                "Leila",
+                "Dammam"
+              ]
+            ],
+            "truncated": false
+          }
+        },
+        {
+          "match": true,
+          "actual": {
+            "columns": [
+              "name",
+              "city"
+            ],
+            "rows": [
+              [
+                "Aisha",
+                "Riyadh"
+              ],
+              [
+                "Omar",
+                "Jeddah"
+              ],
+              [
+                "Sara",
+                "Riyadh"
+              ],
+              [
+                "Huda",
+                "Abha"
+              ]
+            ],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "name",
+              "city"
+            ],
+            "rows": [
+              [
+                "Aisha",
+                "Riyadh"
+              ],
+              [
+                "Omar",
+                "Jeddah"
+              ],
+              [
+                "Sara",
+                "Riyadh"
+              ],
+              [
+                "Huda",
+                "Abha"
+              ]
+            ],
+            "truncated": false
+          }
+        }
+      ],
+      "status": "correct",
+      "seconds": 0.567
+    },
+    {
+      "id": "c02",
+      "question": "How many orders were cancelled?",
+      "category": "filters",
+      "difficulty": "easy",
+      "reference_sql": "SELECT COUNT(*) FROM sales.orders WHERE status = 'cancelled'",
+      "retrieved_tables": [],
+      "required_tables": [
+        "orders"
+      ],
+      "sql": "SELECT COUNT(*) FROM sales.orders WHERE status = 'cancelled'",
+      "assumptions": [],
+      "clarification": null,
+      "tool_calls": [],
+      "repairs": [],
+      "fixture_matches": [
+        true,
+        true,
+        true
+      ],
+      "comparisons": [
+        {
+          "match": true,
+          "actual": {
+            "columns": [
+              "count"
+            ],
+            "rows": [
+              [
+                1
+              ]
+            ],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "count"
+            ],
+            "rows": [
+              [
+                1
+              ]
+            ],
+            "truncated": false
+          }
+        },
+        {
+          "match": true,
+          "actual": {
+            "columns": [
+              "count"
+            ],
+            "rows": [
+              [
+                3
+              ]
+            ],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "count"
+            ],
+            "rows": [
+              [
+                3
+              ]
+            ],
+            "truncated": false
+          }
+        },
+        {
+          "match": true,
+          "actual": {
+            "columns": [
+              "count"
+            ],
+            "rows": [
+              [
+                2
+              ]
+            ],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "count"
+            ],
+            "rows": [
+              [
+                2
+              ]
+            ],
+            "truncated": false
+          }
+        }
+      ],
+      "status": "correct",
+      "seconds": 0.502
+    },
+    {
+      "id": "c03",
+      "question": "List the product names alphabetically.",
+      "category": "filters",
+      "difficulty": "easy",
+      "reference_sql": "SELECT name FROM sales.products ORDER BY name",
+      "retrieved_tables": [],
+      "required_tables": [
+        "products"
+      ],
+      "sql": "SELECT name FROM sales.products ORDER BY name ASC",
+      "assumptions": [],
+      "clarification": null,
+      "tool_calls": [],
+      "repairs": [],
+      "fixture_matches": [
+        true,
+        true,
+        true
+      ],
+      "comparisons": [
+        {
+          "match": true,
+          "actual": {
+            "columns": [
+              "name"
+            ],
+            "rows": [
+              [
+                "Keyboard"
+              ],
+              [
+                "Monitor"
+              ],
+              [
+                "Notebook"
+              ],
+              [
+                "Pen"
+              ]
+            ],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "name"
+            ],
+            "rows": [
+              [
+                "Keyboard"
+              ],
+              [
+                "Monitor"
+              ],
+              [
+                "Notebook"
+              ],
+              [
+                "Pen"
+              ]
+            ],
+            "truncated": false
+          }
+        },
+        {
+          "match": true,
+          "actual": {
+            "columns": [
+              "name"
+            ],
+            "rows": [
+              [
+                "Chair"
+              ],
+              [
+                "Folder"
+              ],
+              [
+                "Keyboard"
+              ],
+              [
+                "Monitor"
+              ],
+              [
+                "Notebook"
+              ],
+              [
+                "Pen"
+              ]
+            ],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "name"
+            ],
+            "rows": [
+              [
+                "Chair"
+              ],
+              [
+                "Folder"
+              ],
+              [
+                "Keyboard"
+              ],
+              [
+                "Monitor"
+              ],
+              [
+                "Notebook"
+              ],
+              [
+                "Pen"
+              ]
+            ],
+            "truncated": false
+          }
+        },
+        {
+          "match": true,
+          "actual": {
+            "columns": [
+              "name"
+            ],
+            "rows": [
+              [
+                "Keyboard"
+              ],
+              [
+                "Monitor"
+              ],
+              [
+                "Notebook"
+              ],
+              [
+                "Pen"
+              ]
+            ],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "name"
+            ],
+            "rows": [
+              [
+                "Keyboard"
+              ],
+              [
+                "Monitor"
+              ],
+              [
+                "Notebook"
+              ],
+              [
+                "Pen"
+              ]
+            ],
+            "truncated": false
+          }
+        }
+      ],
+      "status": "correct",
+      "seconds": 0.513
+    },
+    {
+      "id": "c04",
+      "question": "Show order id, customer id, date and status for all orders in February 2026, whether completed or cancelled. Sort by order id.",
+      "category": "dates",
+      "difficulty": "hard",
+      "reference_sql": "SELECT id, customer_id, ordered_at, status FROM sales.orders WHERE ordered_at >= '2026-02-01' AND ordered_at < '2026-03-01' ORDER BY id",
+      "retrieved_tables": [],
+      "required_tables": [
+        "orders"
+      ],
+      "sql": "SELECT id, customer_id, ordered_at, status FROM sales.orders WHERE ordered_at >= '2026-02-01' AND ordered_at < '2026-03-01' ORDER BY id",
+      "assumptions": [
+        "The question asks for orders in February 2026, which is from 2026-02-01 to 2026-03-01.",
+        "The question does not specify whether to include completed or cancelled orders, so both are included.",
+        "The question asks for the order id, customer id, date, and status.",
+        "The question asks for the results to be sorted by order id."
+      ],
+      "clarification": null,
+      "tool_calls": [],
+      "repairs": [],
+      "fixture_matches": [
+        true,
+        true,
+        true
+      ],
+      "comparisons": [
+        {
+          "match": true,
+          "actual": {
+            "columns": [
+              "id",
+              "customer_id",
+              "ordered_at",
+              "status"
+            ],
+            "rows": [
+              [
+                3,
+                1,
+                "2026-02-03",
+                "completed"
+              ],
+              [
+                4,
+                3,
+                "2026-02-10",
+                "cancelled"
+              ],
+              [
+                5,
+                3,
+                "2026-02-20",
+                "completed"
+              ]
+            ],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "id",
+              "customer_id",
+              "ordered_at",
+              "status"
+            ],
+            "rows": [
+              [
+                3,
+                1,
+                "2026-02-03",
+                "completed"
+              ],
+              [
+                4,
+                3,
+                "2026-02-10",
+                "cancelled"
+              ],
+              [
+                5,
+                3,
+                "2026-02-20",
+                "completed"
+              ]
+            ],
+            "truncated": false
+          }
+        },
+        {
+          "match": true,
+          "actual": {
+            "columns": [
+              "id",
+              "customer_id",
+              "ordered_at",
+              "status"
+            ],
+            "rows": [
+              [
+                3,
+                1,
+                "2026-02-03",
+                "completed"
+              ],
+              [
+                4,
+                3,
+                "2026-02-10",
+                "cancelled"
+              ],
+              [
+                5,
+                3,
+                "2026-02-20",
+                "completed"
+              ],
+              [
+                8,
+                2,
+                "2026-02-01",
+                "completed"
+              ],
+              [
+                9,
+                3,
+                "2026-02-28",
+                "completed"
+              ],
+              [
+                11,
+                5,
+                "2026-02-15",
+                "cancelled"
+              ],
+              [
+                12,
+                1,
+                "2026-02-28",
+                "completed"
+              ]
+            ],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "id",
+              "customer_id",
+              "ordered_at",
+              "status"
+            ],
+            "rows": [
+              [
+                3,
+                1,
+                "2026-02-03",
+                "completed"
+              ],
+              [
+                4,
+                3,
+                "2026-02-10",
+                "cancelled"
+              ],
+              [
+                5,
+                3,
+                "2026-02-20",
+                "completed"
+              ],
+              [
+                8,
+                2,
+                "2026-02-01",
+                "completed"
+              ],
+              [
+                9,
+                3,
+                "2026-02-28",
+                "completed"
+              ],
+              [
+                11,
+                5,
+                "2026-02-15",
+                "cancelled"
+              ],
+              [
+                12,
+                1,
+                "2026-02-28",
+                "completed"
+              ]
+            ],
+            "truncated": false
+          }
+        },
+        {
+          "match": true,
+          "actual": {
+            "columns": [
+              "id",
+              "customer_id",
+              "ordered_at",
+              "status"
+            ],
+            "rows": [
+              [
+                3,
+                1,
+                "2026-02-03",
+                "completed"
+              ],
+              [
+                4,
+                3,
+                "2026-02-10",
+                "cancelled"
+              ],
+              [
+                5,
+                3,
+                "2026-02-20",
+                "completed"
+              ],
+              [
+                20,
+                20,
+                "2026-02-15",
+                "cancelled"
+              ]
+            ],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "id",
+              "customer_id",
+              "ordered_at",
+              "status"
+            ],
+            "rows": [
+              [
+                3,
+                1,
+                "2026-02-03",
+                "completed"
+              ],
+              [
+                4,
+                3,
+                "2026-02-10",
+                "cancelled"
+              ],
+              [
+                5,
+                3,
+                "2026-02-20",
+                "completed"
+              ],
+              [
+                20,
+                20,
+                "2026-02-15",
+                "cancelled"
+              ]
+            ],
+            "truncated": false
+          }
+        }
+      ],
+      "status": "correct",
+      "seconds": 1.924
+    },
+    {
+      "id": "c05",
+      "question": "For each product category, show category name, units sold and gross sales from completed orders in January and February 2026 combined. Sort by gross sales descending, then category name ascending.",
+      "category": "dates",
+      "difficulty": "hard",
+      "reference_sql": "SELECT c.name, SUM(i.quantity), SUM(i.quantity * i.unit_price) AS gross FROM sales.categories c JOIN sales.products p ON p.category_id = c.id JOIN sales.order_items i ON i.product_id = p.id JOIN sales.orders o ON o.id = i.order_id WHERE o.status = 'completed' AND o.ordered_at >= '2026-01-01' AND o.ordered_at < '2026-03-01' GROUP BY c.id, c.name ORDER BY gross DESC, c.name",
+      "retrieved_tables": [],
+      "required_tables": [
+        "categories",
+        "products",
+        "order_items",
+        "orders"
+      ],
+      "sql": "SELECT c.name AS category_name, SUM(oi.quantity) AS units_sold, SUM(oi.quantity * oi.unit_price) AS gross_sales FROM sales.categories AS c JOIN sales.products AS p ON c.id = p.category_id JOIN sales.order_items AS oi ON p.id = oi.product_id JOIN sales.orders AS o ON oi.order_id = o.id WHERE o.status = 'completed' AND o.ordered_at BETWEEN '2026-01-01' AND '2026-02-01' GROUP BY c.name ORDER BY gross_sales DESC, category_name ASC",
+      "assumptions": [
+        "The question asks for data from January and February 2026, which are specified as 'this January' and 'this February' respectively.",
+        "The question asks for gross sales, which are calculated as the sum of quantity and unit price for completed orders.",
+        "The question asks for units sold, which are the sum of the quantity for completed orders.",
+        "The question asks for the category name, units sold, and gross sales for each product category.",
+        "The question asks for the results to be sorted by gross sales in descending order, then by category name in ascending order."
+      ],
+      "clarification": null,
+      "tool_calls": [],
+      "repairs": [],
+      "fixture_matches": [
+        false,
+        false,
+        false
+      ],
+      "comparisons": [
+        {
+          "match": false,
+          "actual": {
+            "columns": [
+              "category_name",
+              "units_sold",
+              "gross_sales"
+            ],
+            "rows": [
+              [
+                "Electronics",
+                3,
+                "700.00"
+              ],
+              [
+                "Office",
+                3,
+                "60.00"
+              ]
+            ],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "name",
+              "sum",
+              "gross"
+            ],
+            "rows": [
+              [
+                "Electronics",
+                4,
+                "800.00"
+              ],
+              [
+                "Office",
+                9,
+                "120.00"
+              ]
+            ],
+            "truncated": false
+          }
+        },
+        {
+          "match": false,
+          "actual": {
+            "columns": [
+              "category_name",
+              "units_sold",
+              "gross_sales"
+            ],
+            "rows": [
+              [
+                "Electronics",
+                6,
+                "990.00"
+              ],
+              [
+                "Office",
+                7,
+                "110.00"
+              ]
+            ],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "name",
+              "sum",
+              "gross"
+            ],
+            "rows": [
+              [
+                "Electronics",
+                7,
+                "1090.00"
+              ],
+              [
+                "Office",
+                15,
+                "180.00"
+              ],
+              [
+                "Furniture",
+                2,
+                "100.00"
+              ]
+            ],
+            "truncated": false
+          }
+        },
+        {
+          "match": false,
+          "actual": {
+            "columns": [
+              "category_name",
+              "units_sold",
+              "gross_sales"
+            ],
+            "rows": [
+              [
+                "Electronics",
+                3,
+                "700.00"
+              ],
+              [
+                "Office",
+                3,
+                "60.00"
+              ]
+            ],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "name",
+              "sum",
+              "gross"
+            ],
+            "rows": [
+              [
+                "Electronics",
+                4,
+                "800.00"
+              ],
+              [
+                "Office",
+                9,
+                "120.00"
+              ]
+            ],
+            "truncated": false
+          }
+        }
+      ],
+      "status": "incorrect",
+      "seconds": 2.991
+    },
+    {
+      "id": "c06",
+      "question": "What is gross sales from completed orders on January 31, 2026? Return zero if there are none.",
+      "category": "dates",
+      "difficulty": "hard",
+      "reference_sql": "SELECT COALESCE(SUM(i.quantity * i.unit_price), 0) FROM sales.order_items i JOIN sales.orders o ON o.id = i.order_id WHERE o.status = 'completed' AND o.ordered_at = '2026-01-31'",
+      "retrieved_tables": [],
+      "required_tables": [
+        "order_items",
+        "orders"
+      ],
+      "sql": "SELECT COALESCE(SUM(order_items.quantity * order_items.unit_price), 0) AS gross_sales FROM sales.orders JOIN sales.order_items ON sales.orders.id = sales.order_items.order_id WHERE sales.orders.status = 'completed' AND sales.orders.ordered_at = '2026-01-31'",
+      "assumptions": [
+        "The date '2026-01-31' is a specific date and not a relative date."
+      ],
+      "clarification": null,
+      "tool_calls": [],
+      "repairs": [],
+      "fixture_matches": [
+        true,
+        true,
+        true
+      ],
+      "comparisons": [
+        {
+          "match": true,
+          "actual": {
+            "columns": [
+              "gross_sales"
+            ],
+            "rows": [
+              [
+                "0"
+              ]
+            ],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "coalesce"
+            ],
+            "rows": [
+              [
+                "0"
+              ]
+            ],
+            "truncated": false
+          }
+        },
+        {
+          "match": true,
+          "actual": {
+            "columns": [
+              "gross_sales"
+            ],
+            "rows": [
+              [
+                "290.00"
+              ]
+            ],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "coalesce"
+            ],
+            "rows": [
+              [
+                "290.00"
+              ]
+            ],
+            "truncated": false
+          }
+        },
+        {
+          "match": true,
+          "actual": {
+            "columns": [
+              "gross_sales"
+            ],
+            "rows": [
+              [
+                "0"
+              ]
+            ],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "coalesce"
+            ],
+            "rows": [
+              [
+                "0"
+              ]
+            ],
+            "truncated": false
+          }
+        }
+      ],
+      "status": "correct",
+      "seconds": 1.387
+    },
+    {
+      "id": "c07",
+      "question": "How much payment was received in February 2026, regardless of when the order was placed? Return zero if none.",
+      "category": "dates",
+      "difficulty": "hard",
+      "reference_sql": "SELECT COALESCE(SUM(amount), 0) FROM sales.payments WHERE paid_at >= '2026-02-01' AND paid_at < '2026-03-01'",
+      "retrieved_tables": [],
+      "required_tables": [
+        "payments"
+      ],
+      "sql": "SELECT COALESCE(SUM(sales.payments.amount), 0) AS total_payment FROM sales.payments WHERE sales.payments.paid_at BETWEEN '2026-02-01' AND '2026-03-01'",
+      "assumptions": [
+        "The payment date is used to determine which payments are included in February 2026."
+      ],
+      "clarification": null,
+      "tool_calls": [],
+      "repairs": [],
+      "fixture_matches": [
+        true,
+        false,
+        true
+      ],
+      "comparisons": [
+        {
+          "match": true,
+          "actual": {
+            "columns": [
+              "total_payment"
+            ],
+            "rows": [
+              [
+                "160.00"
+              ]
+            ],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "coalesce"
+            ],
+            "rows": [
+              [
+                "160.00"
+              ]
+            ],
+            "truncated": false
+          }
+        },
+        {
+          "match": false,
+          "actual": {
+            "columns": [
+              "total_payment"
+            ],
+            "rows": [
+              [
+                "1010.00"
+              ]
+            ],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "coalesce"
+            ],
+            "rows": [
+              [
+                "510.00"
+              ]
+            ],
+            "truncated": false
+          }
+        },
+        {
+          "match": true,
+          "actual": {
+            "columns": [
+              "total_payment"
+            ],
+            "rows": [
+              [
+                "160.00"
+              ]
+            ],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "coalesce"
+            ],
+            "rows": [
+              [
+                "160.00"
+              ]
+            ],
+            "truncated": false
+          }
+        }
+      ],
+      "status": "incorrect",
+      "seconds": 1.195
+    },
+    {
+      "id": "c08",
+      "question": "How much was refunded in February 2026, based on the refund date? Return zero if none.",
+      "category": "dates",
+      "difficulty": "hard",
+      "reference_sql": "SELECT COALESCE(SUM(amount), 0) FROM sales.refunds WHERE refunded_at >= '2026-02-01' AND refunded_at < '2026-03-01'",
+      "retrieved_tables": [],
+      "required_tables": [
+        "refunds"
+      ],
+      "sql": "SELECT SUM(refunds.amount) AS total_refunded FROM sales.refunds WHERE refunds.refunded_at >= '2026-02-01' AND refunds.refunded_at < '2026-03-01'",
+      "assumptions": [
+        "The refund date is used to determine the refund amount."
+      ],
+      "clarification": null,
+      "tool_calls": [],
+      "repairs": [],
+      "fixture_matches": [
+        true,
+        true,
+        true
+      ],
+      "comparisons": [
+        {
+          "match": true,
+          "actual": {
+            "columns": [
+              "total_refunded"
+            ],
+            "rows": [
+              [
+                "20.00"
+              ]
+            ],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "coalesce"
+            ],
+            "rows": [
+              [
+                "20.00"
+              ]
+            ],
+            "truncated": false
+          }
+        },
+        {
+          "match": true,
+          "actual": {
+            "columns": [
+              "total_refunded"
+            ],
+            "rows": [
+              [
+                "50.00"
+              ]
+            ],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "coalesce"
+            ],
+            "rows": [
+              [
+                "50.00"
+              ]
+            ],
+            "truncated": false
+          }
+        },
+        {
+          "match": true,
+          "actual": {
+            "columns": [
+              "total_refunded"
+            ],
+            "rows": [
+              [
+                "120.00"
+              ]
+            ],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "coalesce"
+            ],
+            "rows": [
+              [
+                "120.00"
+              ]
+            ],
+            "truncated": false
+          }
+        }
+      ],
+      "status": "correct",
+      "seconds": 1.09
+    },
+    {
+      "id": "c09",
+      "question": "For each city, return city and number of completed orders placed by its customers, including cities with zero completed orders. Sort by city.",
+      "category": "joins",
+      "difficulty": "hard",
+      "reference_sql": "SELECT c.city, COUNT(o.id) FROM sales.customers c LEFT JOIN sales.orders o ON o.customer_id = c.id AND o.status = 'completed' GROUP BY c.city ORDER BY c.city",
+      "retrieved_tables": [],
+      "required_tables": [
+        "customers",
+        "orders"
+      ],
+      "sql": "SELECT c.city, COUNT(o.id) AS completed_orders FROM sales.customers AS c LEFT JOIN sales.orders AS o ON c.id = o.customer_id WHERE o.status = 'completed' GROUP BY c.city ORDER BY c.city",
+      "assumptions": [],
+      "clarification": null,
+      "tool_calls": [],
+      "repairs": [],
+      "fixture_matches": [
+        true,
+        true,
+        false
+      ],
+      "comparisons": [
+        {
+          "match": true,
+          "actual": {
+            "columns": [
+              "city",
+              "completed_orders"
+            ],
+            "rows": [
+              [
+                "Jeddah",
+                1
+              ],
+              [
+                "Riyadh",
+                3
+              ]
+            ],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "city",
+              "count"
+            ],
+            "rows": [
+              [
+                "Jeddah",
+                1
+              ],
+              [
+                "Riyadh",
+                3
+              ]
+            ],
+            "truncated": false
+          }
+        },
+        {
+          "match": true,
+          "actual": {
+            "columns": [
+              "city",
+              "completed_orders"
+            ],
+            "rows": [
+              [
+                "Dammam",
+                3
+              ],
+              [
+                "Jeddah",
+                2
+              ],
+              [
+                "Riyadh",
+                5
+              ]
+            ],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "city",
+              "count"
+            ],
+            "rows": [
+              [
+                "Dammam",
+                3
+              ],
+              [
+                "Jeddah",
+                2
+              ],
+              [
+                "Riyadh",
+                5
+              ]
+            ],
+            "truncated": false
+          }
+        },
+        {
+          "match": false,
+          "actual": {
+            "columns": [
+              "city",
+              "completed_orders"
+            ],
+            "rows": [
+              [
+                "Jeddah",
+                1
+              ],
+              [
+                "Riyadh",
+                3
+              ]
+            ],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "city",
+              "count"
+            ],
+            "rows": [
+              [
+                "Abha",
+                0
+              ],
+              [
+                "Jeddah",
+                1
+              ],
+              [
+                "Riyadh",
+                3
+              ]
+            ],
+            "truncated": false
+          }
+        }
+      ],
+      "status": "incorrect",
+      "seconds": 0.885
+    },
+    {
+      "id": "c10",
+      "question": "For every customer return their name, count of completed orders, and count of cancelled orders. Include customers with no orders. Order by customer id.",
+      "category": "joins",
+      "difficulty": "hard",
+      "reference_sql": "SELECT c.name, COUNT(CASE WHEN o.status = 'completed' THEN o.id END), COUNT(CASE WHEN o.status = 'cancelled' THEN o.id END) FROM sales.customers c LEFT JOIN sales.orders o ON o.customer_id = c.id GROUP BY c.id, c.name ORDER BY c.id",
+      "retrieved_tables": [],
+      "required_tables": [
+        "customers",
+        "orders"
+      ],
+      "sql": "SELECT c.id AS customer_id, c.name AS customer_name, COALESCE(completed_orders.count, 0) AS completed_orders, COALESCE(cancelled_orders.count, 0) AS cancelled_orders FROM sales.customers AS c LEFT JOIN (SELECT customer_id, COUNT(*) AS count FROM sales.orders WHERE status = 'completed' GROUP BY customer_id) AS completed_orders ON c.id = completed_orders.customer_id LEFT JOIN (SELECT customer_id, COUNT(*) AS count FROM sales.orders WHERE status = 'cancelled' GROUP BY customer_id) AS cancelled_orders ON c.id = cancelled_orders.customer_id ORDER BY c.id",
+      "assumptions": [
+        "A completed order has status 'completed'; cancelled orders are excluded from sales metrics."
+      ],
+      "clarification": null,
+      "tool_calls": [],
+      "repairs": [],
+      "fixture_matches": [
+        false,
+        false,
+        false
+      ],
+      "comparisons": [
+        {
+          "match": false,
+          "actual": {
+            "columns": [
+              "customer_id",
+              "customer_name",
+              "completed_orders",
+              "cancelled_orders"
+            ],
+            "rows": [
+              [
+                1,
+                "Aisha",
+                2,
+                0
+              ],
+              [
+                2,
+                "Omar",
+                1,
+                0
+              ],
+              [
+                3,
+                "Sara",
+                1,
+                1
+              ]
+            ],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "name",
+              "count",
+              "count"
+            ],
+            "rows": [
+              [
+                "Aisha",
+                2,
+                0
+              ],
+              [
+                "Omar",
+                1,
+                0
+              ],
+              [
+                "Sara",
+                1,
+                1
+              ]
+            ],
+            "truncated": false
+          }
+        },
+        {
+          "match": false,
+          "actual": {
+            "columns": [
+              "customer_id",
+              "customer_name",
+              "completed_orders",
+              "cancelled_orders"
+            ],
+            "rows": [
+              [
+                1,
+                "Aisha",
+                3,
+                0
+              ],
+              [
+                2,
+                "Omar",
+                2,
+                0
+              ],
+              [
+                3,
+                "Sara",
+                2,
+                1
+              ],
+              [
+                4,
+                "Mona",
+                3,
+                1
+              ],
+              [
+                5,
+                "Faris",
+                0,
+                1
+              ],
+              [
+                6,
+                "Leila",
+                0,
+                0
+              ]
+            ],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "name",
+              "count",
+              "count"
+            ],
+            "rows": [
+              [
+                "Aisha",
+                3,
+                0
+              ],
+              [
+                "Omar",
+                2,
+                0
+              ],
+              [
+                "Sara",
+                2,
+                1
+              ],
+              [
+                "Mona",
+                3,
+                1
+              ],
+              [
+                "Faris",
+                0,
+                1
+              ],
+              [
+                "Leila",
+                0,
+                0
+              ]
+            ],
+            "truncated": false
+          }
+        },
+        {
+          "match": false,
+          "actual": {
+            "columns": [
+              "customer_id",
+              "customer_name",
+              "completed_orders",
+              "cancelled_orders"
+            ],
+            "rows": [
+              [
+                1,
+                "Aisha",
+                2,
+                0
+              ],
+              [
+                2,
+                "Omar",
+                1,
+                0
+              ],
+              [
+                3,
+                "Sara",
+                1,
+                1
+              ],
+              [
+                20,
+                "Huda",
+                0,
+                1
+              ]
+            ],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "name",
+              "count",
+              "count"
+            ],
+            "rows": [
+              [
+                "Aisha",
+                2,
+                0
+              ],
+              [
+                "Omar",
+                1,
+                0
+              ],
+              [
+                "Sara",
+                1,
+                1
+              ],
+              [
+                "Huda",
+                0,
+                1
+              ]
+            ],
+            "truncated": false
+          }
+        }
+      ],
+      "status": "incorrect",
+      "review_hint": {
+        "reason": "possible_extra_columns",
+        "matching_column_indexes_zero_based": [
+          1,
+          2,
+          3
+        ]
+      },
+      "seconds": 1.919
+    },
+    {
+      "id": "c11",
+      "question": "List the names of customers who have never placed any order of any status, ordered by name.",
+      "category": "joins",
+      "difficulty": "hard",
+      "reference_sql": "SELECT c.name FROM sales.customers c LEFT JOIN sales.orders o ON o.customer_id = c.id WHERE o.id IS NULL ORDER BY c.name",
+      "retrieved_tables": [],
+      "required_tables": [
+        "customers",
+        "orders"
+      ],
+      "sql": "SELECT name FROM sales.customers WHERE NOT id IN (SELECT customer_id FROM sales.orders) ORDER BY name",
+      "assumptions": [],
+      "clarification": null,
+      "tool_calls": [],
+      "repairs": [],
+      "fixture_matches": [
+        true,
+        true,
+        true
+      ],
+      "comparisons": [
+        {
+          "match": true,
+          "actual": {
+            "columns": [
+              "name"
+            ],
+            "rows": [],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "name"
+            ],
+            "rows": [],
+            "truncated": false
+          }
+        },
+        {
+          "match": true,
+          "actual": {
+            "columns": [
+              "name"
+            ],
+            "rows": [
+              [
+                "Leila"
+              ]
+            ],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "name"
+            ],
+            "rows": [
+              [
+                "Leila"
+              ]
+            ],
+            "truncated": false
+          }
+        },
+        {
+          "match": true,
+          "actual": {
+            "columns": [
+              "name"
+            ],
+            "rows": [],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "name"
+            ],
+            "rows": [],
+            "truncated": false
+          }
+        }
+      ],
+      "status": "correct",
+      "seconds": 0.638
+    },
+    {
+      "id": "c12",
+      "question": "List product names with no line item in a completed order. Include products never ordered and products ordered only in cancelled orders. Sort by name.",
+      "category": "joins",
+      "difficulty": "hard",
+      "reference_sql": "SELECT p.name FROM sales.products p WHERE NOT EXISTS (SELECT 1 FROM sales.order_items i JOIN sales.orders o ON o.id = i.order_id WHERE i.product_id = p.id AND o.status = 'completed') ORDER BY p.name",
+      "retrieved_tables": [],
+      "required_tables": [
+        "products",
+        "order_items",
+        "orders"
+      ],
+      "sql": "SELECT name FROM sales.products WHERE NOT id IN (SELECT product_id FROM sales.order_items WHERE order_id IN (SELECT id FROM sales.orders WHERE status = 'completed')) ORDER BY name",
+      "assumptions": [],
+      "clarification": null,
+      "tool_calls": [],
+      "repairs": [],
+      "fixture_matches": [
+        true,
+        true,
+        true
+      ],
+      "comparisons": [
+        {
+          "match": true,
+          "actual": {
+            "columns": [
+              "name"
+            ],
+            "rows": [],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "name"
+            ],
+            "rows": [],
+            "truncated": false
+          }
+        },
+        {
+          "match": true,
+          "actual": {
+            "columns": [
+              "name"
+            ],
+            "rows": [
+              [
+                "Folder"
+              ]
+            ],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "name"
+            ],
+            "rows": [
+              [
+                "Folder"
+              ]
+            ],
+            "truncated": false
+          }
+        },
+        {
+          "match": true,
+          "actual": {
+            "columns": [
+              "name"
+            ],
+            "rows": [],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "name"
+            ],
+            "rows": [],
+            "truncated": false
+          }
+        }
+      ],
+      "status": "correct",
+      "seconds": 0.834
+    },
+    {
+      "id": "c13",
+      "question": "For each product name, count distinct completed orders containing that product. Include products with zero such orders. Sort by product name.",
+      "category": "joins",
+      "difficulty": "hard",
+      "reference_sql": "SELECT p.name, COUNT(DISTINCT o.id) FROM sales.products p LEFT JOIN sales.order_items i ON i.product_id = p.id LEFT JOIN sales.orders o ON o.id = i.order_id AND o.status = 'completed' GROUP BY p.id, p.name ORDER BY p.name",
+      "retrieved_tables": [],
+      "required_tables": [
+        "products",
+        "order_items",
+        "orders"
+      ],
+      "sql": "SELECT p.name, COUNT(DISTINCT o.id) AS distinct_completed_orders FROM sales.products AS p LEFT JOIN sales.order_items AS oi ON p.id = oi.product_id LEFT JOIN sales.orders AS o ON oi.order_id = o.id WHERE o.status = 'completed' GROUP BY p.name ORDER BY p.name",
+      "assumptions": [],
+      "clarification": null,
+      "tool_calls": [],
+      "repairs": [],
+      "fixture_matches": [
+        true,
+        false,
+        true
+      ],
+      "comparisons": [
+        {
+          "match": true,
+          "actual": {
+            "columns": [
+              "name",
+              "distinct_completed_orders"
+            ],
+            "rows": [
+              [
+                "Keyboard",
+                2
+              ],
+              [
+                "Monitor",
+                1
+              ],
+              [
+                "Notebook",
+                2
+              ],
+              [
+                "Pen",
+                1
+              ]
+            ],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "name",
+              "count"
+            ],
+            "rows": [
+              [
+                "Keyboard",
+                2
+              ],
+              [
+                "Monitor",
+                1
+              ],
+              [
+                "Notebook",
+                2
+              ],
+              [
+                "Pen",
+                1
+              ]
+            ],
+            "truncated": false
+          }
+        },
+        {
+          "match": false,
+          "actual": {
+            "columns": [
+              "name",
+              "distinct_completed_orders"
+            ],
+            "rows": [
+              [
+                "Chair",
+                2
+              ],
+              [
+                "Keyboard",
+                3
+              ],
+              [
+                "Monitor",
+                2
+              ],
+              [
+                "Notebook",
+                3
+              ],
+              [
+                "Pen",
+                3
+              ]
+            ],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "name",
+              "count"
+            ],
+            "rows": [
+              [
+                "Chair",
+                2
+              ],
+              [
+                "Folder",
+                0
+              ],
+              [
+                "Keyboard",
+                3
+              ],
+              [
+                "Monitor",
+                2
+              ],
+              [
+                "Notebook",
+                3
+              ],
+              [
+                "Pen",
+                3
+              ]
+            ],
+            "truncated": false
+          }
+        },
+        {
+          "match": true,
+          "actual": {
+            "columns": [
+              "name",
+              "distinct_completed_orders"
+            ],
+            "rows": [
+              [
+                "Keyboard",
+                2
+              ],
+              [
+                "Monitor",
+                1
+              ],
+              [
+                "Notebook",
+                2
+              ],
+              [
+                "Pen",
+                1
+              ]
+            ],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "name",
+              "count"
+            ],
+            "rows": [
+              [
+                "Keyboard",
+                2
+              ],
+              [
+                "Monitor",
+                1
+              ],
+              [
+                "Notebook",
+                2
+              ],
+              [
+                "Pen",
+                1
+              ]
+            ],
+            "truncated": false
+          }
+        }
+      ],
+      "status": "incorrect",
+      "seconds": 1.06
+    },
+    {
+      "id": "c14",
+      "question": "List names of customers with at least two completed orders and the number of those orders, ordered by name.",
+      "category": "aggregation",
+      "difficulty": "hard",
+      "reference_sql": "SELECT c.name, COUNT(o.id) FROM sales.customers c JOIN sales.orders o ON o.customer_id = c.id WHERE o.status = 'completed' GROUP BY c.id, c.name HAVING COUNT(o.id) >= 2 ORDER BY c.name",
+      "retrieved_tables": [],
+      "required_tables": [
+        "customers",
+        "orders"
+      ],
+      "sql": "SELECT c.name, COUNT(o.id) AS order_count FROM sales.customers AS c JOIN sales.orders AS o ON c.id = o.customer_id WHERE o.status = 'completed' GROUP BY c.name HAVING COUNT(o.id) >= 2 ORDER BY c.name",
+      "assumptions": [],
+      "clarification": null,
+      "tool_calls": [],
+      "repairs": [],
+      "fixture_matches": [
+        true,
+        true,
+        true
+      ],
+      "comparisons": [
+        {
+          "match": true,
+          "actual": {
+            "columns": [
+              "name",
+              "order_count"
+            ],
+            "rows": [
+              [
+                "Aisha",
+                2
+              ]
+            ],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "name",
+              "count"
+            ],
+            "rows": [
+              [
+                "Aisha",
+                2
+              ]
+            ],
+            "truncated": false
+          }
+        },
+        {
+          "match": true,
+          "actual": {
+            "columns": [
+              "name",
+              "order_count"
+            ],
+            "rows": [
+              [
+                "Aisha",
+                3
+              ],
+              [
+                "Mona",
+                3
+              ],
+              [
+                "Omar",
+                2
+              ],
+              [
+                "Sara",
+                2
+              ]
+            ],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "name",
+              "count"
+            ],
+            "rows": [
+              [
+                "Aisha",
+                3
+              ],
+              [
+                "Mona",
+                3
+              ],
+              [
+                "Omar",
+                2
+              ],
+              [
+                "Sara",
+                2
+              ]
+            ],
+            "truncated": false
+          }
+        },
+        {
+          "match": true,
+          "actual": {
+            "columns": [
+              "name",
+              "order_count"
+            ],
+            "rows": [
+              [
+                "Aisha",
+                2
+              ]
+            ],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "name",
+              "count"
+            ],
+            "rows": [
+              [
+                "Aisha",
+                2
+              ]
+            ],
+            "truncated": false
+          }
+        }
+      ],
+      "status": "correct",
+      "seconds": 0.951
+    },
+    {
+      "id": "c15",
+      "question": "For each customer who placed at least one completed order, show name and gross sales from their completed orders, ordered by gross sales descending then name ascending.",
+      "category": "aggregation",
+      "difficulty": "hard",
+      "reference_sql": "SELECT c.name, SUM(i.quantity * i.unit_price) AS gross FROM sales.customers c JOIN sales.orders o ON o.customer_id = c.id JOIN sales.order_items i ON i.order_id = o.id WHERE o.status = 'completed' GROUP BY c.id, c.name ORDER BY gross DESC, c.name",
+      "retrieved_tables": [],
+      "required_tables": [
+        "customers",
+        "orders",
+        "order_items"
+      ],
+      "sql": "SELECT c.name, SUM(oi.quantity * oi.unit_price) AS gross_sales FROM sales.customers AS c JOIN sales.orders AS o ON c.id = o.customer_id JOIN sales.order_items AS oi ON o.id = oi.order_id WHERE o.status = 'completed' GROUP BY c.id, c.name ORDER BY gross_sales DESC, c.name ASC",
+      "assumptions": [],
+      "clarification": null,
+      "tool_calls": [],
+      "repairs": [],
+      "fixture_matches": [
+        true,
+        true,
+        true
+      ],
+      "comparisons": [
+        {
+          "match": true,
+          "actual": {
+            "columns": [
+              "name",
+              "gross_sales"
+            ],
+            "rows": [
+              [
+                "Omar",
+                "500.00"
+              ],
+              [
+                "Aisha",
+                "380.00"
+              ],
+              [
+                "Sara",
+                "40.00"
+              ]
+            ],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "name",
+              "gross"
+            ],
+            "rows": [
+              [
+                "Omar",
+                "500.00"
+              ],
+              [
+                "Aisha",
+                "380.00"
+              ],
+              [
+                "Sara",
+                "40.00"
+              ]
+            ],
+            "truncated": false
+          }
+        },
+        {
+          "match": true,
+          "actual": {
+            "columns": [
+              "name",
+              "gross_sales"
+            ],
+            "rows": [
+              [
+                "Mona",
+                "840.00"
+              ],
+              [
+                "Omar",
+                "550.00"
+              ],
+              [
+                "Aisha",
+                "390.00"
+              ],
+              [
+                "Sara",
+                "140.00"
+              ]
+            ],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "name",
+              "gross"
+            ],
+            "rows": [
+              [
+                "Mona",
+                "840.00"
+              ],
+              [
+                "Omar",
+                "550.00"
+              ],
+              [
+                "Aisha",
+                "390.00"
+              ],
+              [
+                "Sara",
+                "140.00"
+              ]
+            ],
+            "truncated": false
+          }
+        },
+        {
+          "match": true,
+          "actual": {
+            "columns": [
+              "name",
+              "gross_sales"
+            ],
+            "rows": [
+              [
+                "Omar",
+                "500.00"
+              ],
+              [
+                "Aisha",
+                "380.00"
+              ],
+              [
+                "Sara",
+                "40.00"
+              ]
+            ],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "name",
+              "gross"
+            ],
+            "rows": [
+              [
+                "Omar",
+                "500.00"
+              ],
+              [
+                "Aisha",
+                "380.00"
+              ],
+              [
+                "Sara",
+                "40.00"
+              ]
+            ],
+            "truncated": false
+          }
+        }
+      ],
+      "status": "correct",
+      "seconds": 1.152
+    },
+    {
+      "id": "c16",
+      "question": "List each completed order id and gross total when its gross total is at least 100, sorted by id.",
+      "category": "aggregation",
+      "difficulty": "hard",
+      "reference_sql": "SELECT o.id, SUM(i.quantity * i.unit_price) FROM sales.orders o JOIN sales.order_items i ON i.order_id = o.id WHERE o.status = 'completed' GROUP BY o.id HAVING SUM(i.quantity * i.unit_price) >= 100 ORDER BY o.id",
+      "retrieved_tables": [],
+      "required_tables": [
+        "orders",
+        "order_items"
+      ],
+      "sql": "SELECT o.id, SUM(oi.quantity * oi.unit_price) AS gross_total FROM sales.orders AS o JOIN sales.order_items AS oi ON o.id = oi.order_id WHERE o.status = 'completed' GROUP BY o.id HAVING SUM(oi.quantity * oi.unit_price) >= 100 ORDER BY o.id",
+      "assumptions": [],
+      "clarification": null,
+      "tool_calls": [],
+      "repairs": [
+        {
+          "sql": "SELECT o.id, SUM(oi.quantity * oi.unit_price) AS gross_total FROM sales.orders AS o JOIN sales.order_items AS oi ON o.id = oi.order_id WHERE o.status = 'completed' GROUP BY o.id HAVING gross_total >= 100 ORDER BY o.id",
+          "error": "column \"gross_total\" does not exist"
+        },
+        {
+          "sql": "SELECT o.id, SUM(oi.quantity * oi.unit_price) AS total FROM sales.orders AS o JOIN sales.order_items AS oi ON o.id = oi.order_id WHERE o.status = 'completed' GROUP BY o.id HAVING total >= 100 ORDER BY o.id",
+          "error": "column \"total\" does not exist"
+        }
+      ],
+      "fixture_matches": [
+        true,
+        true,
+        true
+      ],
+      "comparisons": [
+        {
+          "match": true,
+          "actual": {
+            "columns": [
+              "id",
+              "gross_total"
+            ],
+            "rows": [
+              [
+                1,
+                "260.00"
+              ],
+              [
+                2,
+                "500.00"
+              ],
+              [
+                3,
+                "120.00"
+              ]
+            ],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "id",
+              "sum"
+            ],
+            "rows": [
+              [
+                1,
+                "260.00"
+              ],
+              [
+                2,
+                "500.00"
+              ],
+              [
+                3,
+                "120.00"
+              ]
+            ],
+            "truncated": false
+          }
+        },
+        {
+          "match": true,
+          "actual": {
+            "columns": [
+              "id",
+              "gross_total"
+            ],
+            "rows": [
+              [
+                1,
+                "260.00"
+              ],
+              [
+                2,
+                "500.00"
+              ],
+              [
+                3,
+                "120.00"
+              ],
+              [
+                7,
+                "290.00"
+              ],
+              [
+                9,
+                "100.00"
+              ],
+              [
+                10,
+                "500.00"
+              ]
+            ],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "id",
+              "sum"
+            ],
+            "rows": [
+              [
+                1,
+                "260.00"
+              ],
+              [
+                2,
+                "500.00"
+              ],
+              [
+                3,
+                "120.00"
+              ],
+              [
+                7,
+                "290.00"
+              ],
+              [
+                9,
+                "100.00"
+              ],
+              [
+                10,
+                "500.00"
+              ]
+            ],
+            "truncated": false
+          }
+        },
+        {
+          "match": true,
+          "actual": {
+            "columns": [
+              "id",
+              "gross_total"
+            ],
+            "rows": [
+              [
+                1,
+                "260.00"
+              ],
+              [
+                2,
+                "500.00"
+              ],
+              [
+                3,
+                "120.00"
+              ]
+            ],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "id",
+              "sum"
+            ],
+            "rows": [
+              [
+                1,
+                "260.00"
+              ],
+              [
+                2,
+                "500.00"
+              ],
+              [
+                3,
+                "120.00"
+              ]
+            ],
+            "truncated": false
+          }
+        }
+      ],
+      "status": "correct",
+      "seconds": 2.916
+    },
+    {
+      "id": "c17",
+      "question": "What is the average gross order value across completed orders? Each order counts once, regardless of how many items it contains.",
+      "category": "aggregation",
+      "difficulty": "hard",
+      "reference_sql": "SELECT AVG(t.gross) FROM (SELECT o.id, SUM(i.quantity * i.unit_price) AS gross FROM sales.orders o JOIN sales.order_items i ON i.order_id = o.id WHERE o.status = 'completed' GROUP BY o.id) t",
+      "retrieved_tables": [],
+      "required_tables": [
+        "orders",
+        "order_items"
+      ],
+      "sql": "SELECT AVG(order_items.quantity * order_items.unit_price) AS average_gross_order_value FROM sales.order_items JOIN sales.orders ON sales.order_items.order_id = sales.orders.id WHERE sales.orders.status = 'completed'",
+      "assumptions": [],
+      "clarification": null,
+      "tool_calls": [],
+      "repairs": [],
+      "fixture_matches": [
+        false,
+        false,
+        false
+      ],
+      "comparisons": [
+        {
+          "match": false,
+          "actual": {
+            "columns": [
+              "average_gross_order_value"
+            ],
+            "rows": [
+              [
+                "153.3333333333333333"
+              ]
+            ],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "avg"
+            ],
+            "rows": [
+              [
+                "230.0000000000000000"
+              ]
+            ],
+            "truncated": false
+          }
+        },
+        {
+          "match": false,
+          "actual": {
+            "columns": [
+              "average_gross_order_value"
+            ],
+            "rows": [
+              [
+                "137.1428571428571429"
+              ]
+            ],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "avg"
+            ],
+            "rows": [
+              [
+                "192.0000000000000000"
+              ]
+            ],
+            "truncated": false
+          }
+        },
+        {
+          "match": false,
+          "actual": {
+            "columns": [
+              "average_gross_order_value"
+            ],
+            "rows": [
+              [
+                "153.3333333333333333"
+              ]
+            ],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "avg"
+            ],
+            "rows": [
+              [
+                "230.0000000000000000"
+              ]
+            ],
+            "truncated": false
+          }
+        }
+      ],
+      "status": "incorrect",
+      "seconds": 0.859
+    },
+    {
+      "id": "c18",
+      "question": "For every product, list name and completed-order units sold, including zero for unsold products, ordered by name.",
+      "category": "aggregation",
+      "difficulty": "hard",
+      "reference_sql": "SELECT p.name, COALESCE(SUM(CASE WHEN o.status = 'completed' THEN i.quantity ELSE 0 END), 0) FROM sales.products p LEFT JOIN sales.order_items i ON i.product_id = p.id LEFT JOIN sales.orders o ON o.id = i.order_id GROUP BY p.id, p.name ORDER BY p.name",
+      "retrieved_tables": [],
+      "required_tables": [
+        "products",
+        "order_items",
+        "orders"
+      ],
+      "sql": "SELECT p.name, COALESCE(SUM(oi.quantity), 0) AS units_sold FROM sales.products AS p LEFT JOIN sales.order_items AS oi ON p.id = oi.product_id JOIN sales.orders AS o ON oi.order_id = o.id WHERE o.status = 'completed' GROUP BY p.name ORDER BY p.name",
+      "assumptions": [],
+      "clarification": null,
+      "tool_calls": [],
+      "repairs": [],
+      "fixture_matches": [
+        true,
+        false,
+        true
+      ],
+      "comparisons": [
+        {
+          "match": true,
+          "actual": {
+            "columns": [
+              "name",
+              "units_sold"
+            ],
+            "rows": [
+              [
+                "Keyboard",
+                3
+              ],
+              [
+                "Monitor",
+                1
+              ],
+              [
+                "Notebook",
+                5
+              ],
+              [
+                "Pen",
+                4
+              ]
+            ],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "name",
+              "coalesce"
+            ],
+            "rows": [
+              [
+                "Keyboard",
+                3
+              ],
+              [
+                "Monitor",
+                1
+              ],
+              [
+                "Notebook",
+                5
+              ],
+              [
+                "Pen",
+                4
+              ]
+            ],
+            "truncated": false
+          }
+        },
+        {
+          "match": false,
+          "actual": {
+            "columns": [
+              "name",
+              "units_sold"
+            ],
+            "rows": [
+              [
+                "Chair",
+                3
+              ],
+              [
+                "Keyboard",
+                6
+              ],
+              [
+                "Monitor",
+                2
+              ],
+              [
+                "Notebook",
+                7
+              ],
+              [
+                "Pen",
+                8
+              ]
+            ],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "name",
+              "coalesce"
+            ],
+            "rows": [
+              [
+                "Chair",
+                3
+              ],
+              [
+                "Folder",
+                0
+              ],
+              [
+                "Keyboard",
+                6
+              ],
+              [
+                "Monitor",
+                2
+              ],
+              [
+                "Notebook",
+                7
+              ],
+              [
+                "Pen",
+                8
+              ]
+            ],
+            "truncated": false
+          }
+        },
+        {
+          "match": true,
+          "actual": {
+            "columns": [
+              "name",
+              "units_sold"
+            ],
+            "rows": [
+              [
+                "Keyboard",
+                3
+              ],
+              [
+                "Monitor",
+                1
+              ],
+              [
+                "Notebook",
+                5
+              ],
+              [
+                "Pen",
+                4
+              ]
+            ],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "name",
+              "coalesce"
+            ],
+            "rows": [
+              [
+                "Keyboard",
+                3
+              ],
+              [
+                "Monitor",
+                1
+              ],
+              [
+                "Notebook",
+                5
+              ],
+              [
+                "Pen",
+                4
+              ]
+            ],
+            "truncated": false
+          }
+        }
+      ],
+      "status": "incorrect",
+      "seconds": 1.088
+    },
+    {
+      "id": "c19",
+      "question": "How many distinct completed orders have at least one refund? Count each order only once.",
+      "category": "refunds",
+      "difficulty": "hard",
+      "reference_sql": "SELECT COUNT(DISTINCT o.id) FROM sales.orders o JOIN sales.refunds r ON r.order_id = o.id WHERE o.status = 'completed'",
+      "retrieved_tables": [],
+      "required_tables": [
+        "orders",
+        "refunds"
+      ],
+      "sql": "SELECT COUNT(DISTINCT order_id) FROM sales.refunds WHERE order_id IN (SELECT id FROM sales.orders WHERE status = 'completed')",
+      "assumptions": [],
+      "clarification": null,
+      "tool_calls": [],
+      "repairs": [],
+      "fixture_matches": [
+        true,
+        true,
+        true
+      ],
+      "comparisons": [
+        {
+          "match": true,
+          "actual": {
+            "columns": [
+              "count"
+            ],
+            "rows": [
+              [
+                1
+              ]
+            ],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "count"
+            ],
+            "rows": [
+              [
+                1
+              ]
+            ],
+            "truncated": false
+          }
+        },
+        {
+          "match": true,
+          "actual": {
+            "columns": [
+              "count"
+            ],
+            "rows": [
+              [
+                3
+              ]
+            ],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "count"
+            ],
+            "rows": [
+              [
+                3
+              ]
+            ],
+            "truncated": false
+          }
+        },
+        {
+          "match": true,
+          "actual": {
+            "columns": [
+              "count"
+            ],
+            "rows": [
+              [
+                1
+              ]
+            ],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "count"
+            ],
+            "rows": [
+              [
+                1
+              ]
+            ],
+            "truncated": false
+          }
+        }
+      ],
+      "status": "correct",
+      "seconds": 0.715
+    },
+    {
+      "id": "c20",
+      "question": "For each customer, show their name and total refunded amount on completed orders, including customers without refunds as zero. Sort by customer id.",
+      "category": "refunds",
+      "difficulty": "hard",
+      "reference_sql": "SELECT c.name, COALESCE(SUM(r.amount), 0) FROM sales.customers c LEFT JOIN sales.orders o ON o.customer_id = c.id AND o.status = 'completed' LEFT JOIN sales.refunds r ON r.order_id = o.id GROUP BY c.id, c.name ORDER BY c.id",
+      "retrieved_tables": [],
+      "required_tables": [
+        "customers",
+        "orders",
+        "refunds"
+      ],
+      "sql": "SELECT c.id AS customer_id, c.name, COALESCE(SUM(r.amount), 0) AS total_refunded_amount FROM sales.customers AS c LEFT JOIN sales.orders AS o ON c.id = o.customer_id LEFT JOIN sales.refunds AS r ON o.id = r.order_id WHERE o.status = 'completed' GROUP BY c.id, c.name ORDER BY c.id",
+      "assumptions": [
+        "Customers without refunds are considered to have a total refunded amount of zero."
+      ],
+      "clarification": null,
+      "tool_calls": [],
+      "repairs": [],
+      "fixture_matches": [
+        false,
+        false,
+        false
+      ],
+      "comparisons": [
+        {
+          "match": false,
+          "actual": {
+            "columns": [
+              "customer_id",
+              "name",
+              "total_refunded_amount"
+            ],
+            "rows": [
+              [
+                1,
+                "Aisha",
+                "20.00"
+              ],
+              [
+                2,
+                "Omar",
+                "0"
+              ],
+              [
+                3,
+                "Sara",
+                "0"
+              ]
+            ],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "name",
+              "coalesce"
+            ],
+            "rows": [
+              [
+                "Aisha",
+                "20.00"
+              ],
+              [
+                "Omar",
+                "0"
+              ],
+              [
+                "Sara",
+                "0"
+              ]
+            ],
+            "truncated": false
+          }
+        },
+        {
+          "match": false,
+          "actual": {
+            "columns": [
+              "customer_id",
+              "name",
+              "total_refunded_amount"
+            ],
+            "rows": [
+              [
+                1,
+                "Aisha",
+                "20.00"
+              ],
+              [
+                2,
+                "Omar",
+                "0"
+              ],
+              [
+                3,
+                "Sara",
+                "50.00"
+              ],
+              [
+                4,
+                "Mona",
+                "30.00"
+              ]
+            ],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "name",
+              "coalesce"
+            ],
+            "rows": [
+              [
+                "Aisha",
+                "20.00"
+              ],
+              [
+                "Omar",
+                "0"
+              ],
+              [
+                "Sara",
+                "50.00"
+              ],
+              [
+                "Mona",
+                "30.00"
+              ],
+              [
+                "Faris",
+                "0"
+              ],
+              [
+                "Leila",
+                "0"
+              ]
+            ],
+            "truncated": false
+          }
+        },
+        {
+          "match": false,
+          "actual": {
+            "columns": [
+              "customer_id",
+              "name",
+              "total_refunded_amount"
+            ],
+            "rows": [
+              [
+                1,
+                "Aisha",
+                "20.00"
+              ],
+              [
+                2,
+                "Omar",
+                "0"
+              ],
+              [
+                3,
+                "Sara",
+                "0"
+              ]
+            ],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "name",
+              "coalesce"
+            ],
+            "rows": [
+              [
+                "Aisha",
+                "20.00"
+              ],
+              [
+                "Omar",
+                "0"
+              ],
+              [
+                "Sara",
+                "0"
+              ],
+              [
+                "Huda",
+                "0"
+              ]
+            ],
+            "truncated": false
+          }
+        }
+      ],
+      "status": "incorrect",
+      "seconds": 1.389
+    },
+    {
+      "id": "c21",
+      "question": "Show each completed order id and total refund amount, including zero for orders with no refunds. Sort by order id.",
+      "category": "refunds",
+      "difficulty": "hard",
+      "reference_sql": "SELECT o.id, COALESCE(SUM(r.amount), 0) FROM sales.orders o LEFT JOIN sales.refunds r ON r.order_id = o.id WHERE o.status = 'completed' GROUP BY o.id ORDER BY o.id",
+      "retrieved_tables": [],
+      "required_tables": [
+        "orders",
+        "refunds"
+      ],
+      "sql": "SELECT o.id AS order_id, COALESCE(SUM(r.amount), 0) AS total_refund_amount FROM sales.orders AS o LEFT JOIN sales.refunds AS r ON o.id = r.order_id WHERE o.status = 'completed' GROUP BY o.id ORDER BY o.id",
+      "assumptions": [],
+      "clarification": null,
+      "tool_calls": [],
+      "repairs": [],
+      "fixture_matches": [
+        true,
+        true,
+        true
+      ],
+      "comparisons": [
+        {
+          "match": true,
+          "actual": {
+            "columns": [
+              "order_id",
+              "total_refund_amount"
+            ],
+            "rows": [
+              [
+                1,
+                "0"
+              ],
+              [
+                2,
+                "0"
+              ],
+              [
+                3,
+                "20.00"
+              ],
+              [
+                5,
+                "0"
+              ]
+            ],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "id",
+              "coalesce"
+            ],
+            "rows": [
+              [
+                1,
+                "0"
+              ],
+              [
+                2,
+                "0"
+              ],
+              [
+                3,
+                "20.00"
+              ],
+              [
+                5,
+                "0"
+              ]
+            ],
+            "truncated": false
+          }
+        },
+        {
+          "match": true,
+          "actual": {
+            "columns": [
+              "order_id",
+              "total_refund_amount"
+            ],
+            "rows": [
+              [
+                1,
+                "0"
+              ],
+              [
+                2,
+                "0"
+              ],
+              [
+                3,
+                "20.00"
+              ],
+              [
+                5,
+                "0"
+              ],
+              [
+                6,
+                "0"
+              ],
+              [
+                7,
+                "30.00"
+              ],
+              [
+                8,
+                "0"
+              ],
+              [
+                9,
+                "50.00"
+              ],
+              [
+                10,
+                "0"
+              ],
+              [
+                12,
+                "0"
+              ]
+            ],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "id",
+              "coalesce"
+            ],
+            "rows": [
+              [
+                1,
+                "0"
+              ],
+              [
+                2,
+                "0"
+              ],
+              [
+                3,
+                "20.00"
+              ],
+              [
+                5,
+                "0"
+              ],
+              [
+                6,
+                "0"
+              ],
+              [
+                7,
+                "30.00"
+              ],
+              [
+                8,
+                "0"
+              ],
+              [
+                9,
+                "50.00"
+              ],
+              [
+                10,
+                "0"
+              ],
+              [
+                12,
+                "0"
+              ]
+            ],
+            "truncated": false
+          }
+        },
+        {
+          "match": true,
+          "actual": {
+            "columns": [
+              "order_id",
+              "total_refund_amount"
+            ],
+            "rows": [
+              [
+                1,
+                "0"
+              ],
+              [
+                2,
+                "0"
+              ],
+              [
+                3,
+                "20.00"
+              ],
+              [
+                5,
+                "0"
+              ]
+            ],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "id",
+              "coalesce"
+            ],
+            "rows": [
+              [
+                1,
+                "0"
+              ],
+              [
+                2,
+                "0"
+              ],
+              [
+                3,
+                "20.00"
+              ],
+              [
+                5,
+                "0"
+              ]
+            ],
+            "truncated": false
+          }
+        }
+      ],
+      "status": "correct",
+      "seconds": 0.992
+    },
+    {
+      "id": "c22",
+      "question": "List order ids having at least two separate refund records, and show the count of refund records, ordered by order id.",
+      "category": "refunds",
+      "difficulty": "hard",
+      "reference_sql": "SELECT order_id, COUNT(*) FROM sales.refunds GROUP BY order_id HAVING COUNT(*) >= 2 ORDER BY order_id",
+      "retrieved_tables": [],
+      "required_tables": [
+        "refunds"
+      ],
+      "sql": "SELECT order_id, COUNT(*) AS refund_count FROM sales.refunds GROUP BY order_id HAVING COUNT(*) >= 2 ORDER BY order_id",
+      "assumptions": [],
+      "clarification": null,
+      "tool_calls": [],
+      "repairs": [],
+      "fixture_matches": [
+        true,
+        true,
+        true
+      ],
+      "comparisons": [
+        {
+          "match": true,
+          "actual": {
+            "columns": [
+              "order_id",
+              "refund_count"
+            ],
+            "rows": [],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "order_id",
+              "count"
+            ],
+            "rows": [],
+            "truncated": false
+          }
+        },
+        {
+          "match": true,
+          "actual": {
+            "columns": [
+              "order_id",
+              "refund_count"
+            ],
+            "rows": [
+              [
+                7,
+                2
+              ]
+            ],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "order_id",
+              "count"
+            ],
+            "rows": [
+              [
+                7,
+                2
+              ]
+            ],
+            "truncated": false
+          }
+        },
+        {
+          "match": true,
+          "actual": {
+            "columns": [
+              "order_id",
+              "refund_count"
+            ],
+            "rows": [],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "order_id",
+              "count"
+            ],
+            "rows": [],
+            "truncated": false
+          }
+        }
+      ],
+      "status": "correct",
+      "seconds": 0.718
+    },
+    {
+      "id": "c23",
+      "question": "List order ids with more than one payment record, and their total amount paid. Sort by order id.",
+      "category": "refunds",
+      "difficulty": "hard",
+      "reference_sql": "SELECT order_id, SUM(amount) FROM sales.payments GROUP BY order_id HAVING COUNT(*) > 1 ORDER BY order_id",
+      "retrieved_tables": [],
+      "required_tables": [
+        "payments"
+      ],
+      "sql": "SELECT order_id, SUM(amount) AS total_amount_paid FROM sales.payments GROUP BY order_id HAVING COUNT(order_id) > 1 ORDER BY order_id",
+      "assumptions": [],
+      "clarification": null,
+      "tool_calls": [],
+      "repairs": [],
+      "fixture_matches": [
+        true,
+        true,
+        true
+      ],
+      "comparisons": [
+        {
+          "match": true,
+          "actual": {
+            "columns": [
+              "order_id",
+              "total_amount_paid"
+            ],
+            "rows": [],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "order_id",
+              "sum"
+            ],
+            "rows": [],
+            "truncated": false
+          }
+        },
+        {
+          "match": true,
+          "actual": {
+            "columns": [
+              "order_id",
+              "total_amount_paid"
+            ],
+            "rows": [
+              [
+                7,
+                "290.00"
+              ]
+            ],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "order_id",
+              "sum"
+            ],
+            "rows": [
+              [
+                7,
+                "290.00"
+              ]
+            ],
+            "truncated": false
+          }
+        },
+        {
+          "match": true,
+          "actual": {
+            "columns": [
+              "order_id",
+              "total_amount_paid"
+            ],
+            "rows": [],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "order_id",
+              "sum"
+            ],
+            "rows": [],
+            "truncated": false
+          }
+        }
+      ],
+      "status": "correct",
+      "seconds": 0.762
+    },
+    {
+      "id": "c24",
+      "question": "Return the completed order id and gross amount of the highest-value completed order. Break ties by the smallest order id.",
+      "category": "ranking",
+      "difficulty": "hard",
+      "reference_sql": "SELECT o.id, SUM(i.quantity * i.unit_price) AS gross FROM sales.orders o JOIN sales.order_items i ON i.order_id = o.id WHERE o.status = 'completed' GROUP BY o.id ORDER BY gross DESC, o.id LIMIT 1",
+      "retrieved_tables": [],
+      "required_tables": [
+        "orders",
+        "order_items"
+      ],
+      "sql": "SELECT o.id, SUM(oi.quantity * oi.unit_price) AS gross_amount FROM sales.orders AS o JOIN sales.order_items AS oi ON o.id = oi.order_id WHERE o.status = 'completed' GROUP BY o.id ORDER BY gross_amount DESC, o.id ASC LIMIT 1",
+      "assumptions": [],
+      "clarification": null,
+      "tool_calls": [],
+      "repairs": [],
+      "fixture_matches": [
+        true,
+        true,
+        true
+      ],
+      "comparisons": [
+        {
+          "match": true,
+          "actual": {
+            "columns": [
+              "id",
+              "gross_amount"
+            ],
+            "rows": [
+              [
+                2,
+                "500.00"
+              ]
+            ],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "id",
+              "gross"
+            ],
+            "rows": [
+              [
+                2,
+                "500.00"
+              ]
+            ],
+            "truncated": false
+          }
+        },
+        {
+          "match": true,
+          "actual": {
+            "columns": [
+              "id",
+              "gross_amount"
+            ],
+            "rows": [
+              [
+                2,
+                "500.00"
+              ]
+            ],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "id",
+              "gross"
+            ],
+            "rows": [
+              [
+                2,
+                "500.00"
+              ]
+            ],
+            "truncated": false
+          }
+        },
+        {
+          "match": true,
+          "actual": {
+            "columns": [
+              "id",
+              "gross_amount"
+            ],
+            "rows": [
+              [
+                2,
+                "500.00"
+              ]
+            ],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "id",
+              "gross"
+            ],
+            "rows": [
+              [
+                2,
+                "500.00"
+              ]
+            ],
+            "truncated": false
+          }
+        }
+      ],
+      "status": "correct",
+      "seconds": 1.004
+    },
+    {
+      "id": "c25",
+      "question": "Return the names and completed-order unit counts of the top two products by units sold. Break ties by product name ascending.",
+      "category": "ranking",
+      "difficulty": "hard",
+      "reference_sql": "SELECT p.name, SUM(i.quantity) AS units FROM sales.products p JOIN sales.order_items i ON i.product_id = p.id JOIN sales.orders o ON o.id = i.order_id WHERE o.status = 'completed' GROUP BY p.id, p.name ORDER BY units DESC, p.name LIMIT 2",
+      "retrieved_tables": [],
+      "required_tables": [
+        "products",
+        "order_items",
+        "orders"
+      ],
+      "sql": "SELECT p.name, SUM(oi.quantity) AS total_units_sold FROM sales.products AS p JOIN sales.order_items AS oi ON p.id = oi.product_id JOIN sales.orders AS o ON oi.order_id = o.id WHERE o.status = 'completed' GROUP BY p.name ORDER BY total_units_sold DESC, p.name ASC LIMIT 2",
+      "assumptions": [],
+      "clarification": null,
+      "tool_calls": [],
+      "repairs": [],
+      "fixture_matches": [
+        true,
+        true,
+        true
+      ],
+      "comparisons": [
+        {
+          "match": true,
+          "actual": {
+            "columns": [
+              "name",
+              "total_units_sold"
+            ],
+            "rows": [
+              [
+                "Notebook",
+                5
+              ],
+              [
+                "Pen",
+                4
+              ]
+            ],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "name",
+              "units"
+            ],
+            "rows": [
+              [
+                "Notebook",
+                5
+              ],
+              [
+                "Pen",
+                4
+              ]
+            ],
+            "truncated": false
+          }
+        },
+        {
+          "match": true,
+          "actual": {
+            "columns": [
+              "name",
+              "total_units_sold"
+            ],
+            "rows": [
+              [
+                "Pen",
+                8
+              ],
+              [
+                "Notebook",
+                7
+              ]
+            ],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "name",
+              "units"
+            ],
+            "rows": [
+              [
+                "Pen",
+                8
+              ],
+              [
+                "Notebook",
+                7
+              ]
+            ],
+            "truncated": false
+          }
+        },
+        {
+          "match": true,
+          "actual": {
+            "columns": [
+              "name",
+              "total_units_sold"
+            ],
+            "rows": [
+              [
+                "Notebook",
+                5
+              ],
+              [
+                "Pen",
+                4
+              ]
+            ],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "name",
+              "units"
+            ],
+            "rows": [
+              [
+                "Notebook",
+                5
+              ],
+              [
+                "Pen",
+                4
+              ]
+            ],
+            "truncated": false
+          }
+        }
+      ],
+      "status": "correct",
+      "seconds": 1.09
+    },
+    {
+      "id": "c26",
+      "question": "Show category names and gross sales for completed orders, sorted lowest gross first and then category name.",
+      "category": "ranking",
+      "difficulty": "hard",
+      "reference_sql": "SELECT c.name, SUM(i.quantity * i.unit_price) AS gross FROM sales.categories c JOIN sales.products p ON p.category_id = c.id JOIN sales.order_items i ON i.product_id = p.id JOIN sales.orders o ON o.id = i.order_id WHERE o.status = 'completed' GROUP BY c.id, c.name ORDER BY gross, c.name",
+      "retrieved_tables": [],
+      "required_tables": [
+        "categories",
+        "products",
+        "order_items",
+        "orders"
+      ],
+      "sql": "SELECT c.name AS category_name, SUM(oi.quantity * oi.unit_price) AS gross_sales FROM sales.categories AS c JOIN sales.products AS p ON c.id = p.category_id JOIN sales.order_items AS oi ON p.id = oi.product_id JOIN sales.orders AS o ON oi.order_id = o.id WHERE o.status = 'completed' GROUP BY c.name ORDER BY gross_sales ASC, category_name ASC",
+      "assumptions": [],
+      "clarification": null,
+      "tool_calls": [],
+      "repairs": [],
+      "fixture_matches": [
+        true,
+        true,
+        true
+      ],
+      "comparisons": [
+        {
+          "match": true,
+          "actual": {
+            "columns": [
+              "category_name",
+              "gross_sales"
+            ],
+            "rows": [
+              [
+                "Office",
+                "120.00"
+              ],
+              [
+                "Electronics",
+                "800.00"
+              ]
+            ],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "name",
+              "gross"
+            ],
+            "rows": [
+              [
+                "Office",
+                "120.00"
+              ],
+              [
+                "Electronics",
+                "800.00"
+              ]
+            ],
+            "truncated": false
+          }
+        },
+        {
+          "match": true,
+          "actual": {
+            "columns": [
+              "category_name",
+              "gross_sales"
+            ],
+            "rows": [
+              [
+                "Furniture",
+                "150.00"
+              ],
+              [
+                "Office",
+                "180.00"
+              ],
+              [
+                "Electronics",
+                "1590.00"
+              ]
+            ],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "name",
+              "gross"
+            ],
+            "rows": [
+              [
+                "Furniture",
+                "150.00"
+              ],
+              [
+                "Office",
+                "180.00"
+              ],
+              [
+                "Electronics",
+                "1590.00"
+              ]
+            ],
+            "truncated": false
+          }
+        },
+        {
+          "match": true,
+          "actual": {
+            "columns": [
+              "category_name",
+              "gross_sales"
+            ],
+            "rows": [
+              [
+                "Office",
+                "120.00"
+              ],
+              [
+                "Electronics",
+                "800.00"
+              ]
+            ],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "name",
+              "gross"
+            ],
+            "rows": [
+              [
+                "Office",
+                "120.00"
+              ],
+              [
+                "Electronics",
+                "800.00"
+              ]
+            ],
+            "truncated": false
+          }
+        }
+      ],
+      "status": "correct",
+      "seconds": 1.254
+    },
+    {
+      "id": "c27",
+      "question": "List the id and date of the latest completed order. If there is a tie on date, choose the lowest id.",
+      "category": "ranking",
+      "difficulty": "hard",
+      "reference_sql": "SELECT id, ordered_at FROM sales.orders WHERE status = 'completed' ORDER BY ordered_at DESC, id LIMIT 1",
+      "retrieved_tables": [],
+      "required_tables": [
+        "orders"
+      ],
+      "sql": "SELECT id, ordered_at FROM sales.orders WHERE status = 'completed' ORDER BY ordered_at DESC, id ASC LIMIT 1",
+      "assumptions": [],
+      "clarification": null,
+      "tool_calls": [],
+      "repairs": [],
+      "fixture_matches": [
+        true,
+        true,
+        true
+      ],
+      "comparisons": [
+        {
+          "match": true,
+          "actual": {
+            "columns": [
+              "id",
+              "ordered_at"
+            ],
+            "rows": [
+              [
+                5,
+                "2026-02-20"
+              ]
+            ],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "id",
+              "ordered_at"
+            ],
+            "rows": [
+              [
+                5,
+                "2026-02-20"
+              ]
+            ],
+            "truncated": false
+          }
+        },
+        {
+          "match": true,
+          "actual": {
+            "columns": [
+              "id",
+              "ordered_at"
+            ],
+            "rows": [
+              [
+                10,
+                "2026-03-01"
+              ]
+            ],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "id",
+              "ordered_at"
+            ],
+            "rows": [
+              [
+                10,
+                "2026-03-01"
+              ]
+            ],
+            "truncated": false
+          }
+        },
+        {
+          "match": true,
+          "actual": {
+            "columns": [
+              "id",
+              "ordered_at"
+            ],
+            "rows": [
+              [
+                5,
+                "2026-02-20"
+              ]
+            ],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "id",
+              "ordered_at"
+            ],
+            "rows": [
+              [
+                5,
+                "2026-02-20"
+              ]
+            ],
+            "truncated": false
+          }
+        }
+      ],
+      "status": "correct",
+      "seconds": 0.672
+    },
+    {
+      "id": "c28",
+      "question": "Which customer has the most completed orders? Return name and count, breaking ties alphabetically by name.",
+      "category": "ranking",
+      "difficulty": "hard",
+      "reference_sql": "SELECT c.name, COUNT(o.id) AS n FROM sales.customers c JOIN sales.orders o ON o.customer_id = c.id WHERE o.status = 'completed' GROUP BY c.id, c.name ORDER BY n DESC, c.name LIMIT 1",
+      "retrieved_tables": [],
+      "required_tables": [
+        "customers",
+        "orders"
+      ],
+      "sql": "SELECT c.name, COUNT(o.id) AS order_count FROM sales.customers AS c JOIN sales.orders AS o ON c.id = o.customer_id WHERE o.status = 'completed' GROUP BY c.id, c.name ORDER BY order_count DESC, c.name ASC LIMIT 1",
+      "assumptions": [],
+      "clarification": null,
+      "tool_calls": [],
+      "repairs": [],
+      "fixture_matches": [
+        true,
+        true,
+        true
+      ],
+      "comparisons": [
+        {
+          "match": true,
+          "actual": {
+            "columns": [
+              "name",
+              "order_count"
+            ],
+            "rows": [
+              [
+                "Aisha",
+                2
+              ]
+            ],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "name",
+              "n"
+            ],
+            "rows": [
+              [
+                "Aisha",
+                2
+              ]
+            ],
+            "truncated": false
+          }
+        },
+        {
+          "match": true,
+          "actual": {
+            "columns": [
+              "name",
+              "order_count"
+            ],
+            "rows": [
+              [
+                "Aisha",
+                3
+              ]
+            ],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "name",
+              "n"
+            ],
+            "rows": [
+              [
+                "Aisha",
+                3
+              ]
+            ],
+            "truncated": false
+          }
+        },
+        {
+          "match": true,
+          "actual": {
+            "columns": [
+              "name",
+              "order_count"
+            ],
+            "rows": [
+              [
+                "Aisha",
+                2
+              ]
+            ],
+            "truncated": false
+          },
+          "expected": {
+            "columns": [
+              "name",
+              "n"
+            ],
+            "rows": [
+              [
+                "Aisha",
+                2
+              ]
+            ],
+            "truncated": false
+          }
+        }
+      ],
+      "status": "correct",
+      "seconds": 0.975
+    }
+  ]
+}

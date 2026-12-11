@@ -1,0 +1,25 @@
+name: CI
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Start PostgreSQL fixtures
+        run: docker compose --profile eval up -d --wait db eval_base eval_stress eval_edges eval_events
+      - name: Install
+        run: pip install -e ".[dev]"
+      - name: Unit and database tests
+        env:
+          TEST_DATABASE_URL: postgresql://sales_reader:local_reader@127.0.0.1:5432/sales
+          EVAL_EDGE_DSN: postgresql://sales_reader:local_reader@127.0.0.1:5435/sales
+          EVENTS_TEST_DSN: postgresql://events_reader:local_reader@127.0.0.1:5436/events
+        run: pytest -q
+      - name: Validate reference SQL on all evaluation fixtures
+        run: python ml/evaluation/evaluate.py --check-only --split all

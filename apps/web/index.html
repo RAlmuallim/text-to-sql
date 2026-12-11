@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Query Studio</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar"><div class="brand"><span class="brand-mark">Q</span><span>Query Studio</span><span class="brand-divider"></span><span class="brand-sub">TEXT TO SQL</span></div><span class="environment"><span class="dot"></span> Local workspace</span></header>
+  <main>
+    <div class="page-heading"><div><p class="eyebrow">YOUR DATA, IN PLAIN ENGLISH</p><h1>Ask your database.</h1><p class="intro">Turn questions into SQL, review the query, and explore your results.</p></div><div class="database-pill"><span class="database-icon">▤</span><span><small>CONNECTED TO</small><strong>Sales database</strong></span></div></div>
+    <div class="layout">
+      <section class="workspace" aria-label="Query workspace">
+        <div class="card question-card"><div class="section-heading"><div><span class="step">01</span><h2>Ask a question</h2></div><span class="badge">NATURAL LANGUAGE</span></div><form id="question-form"><label for="question">What would you like to know?</label><textarea id="question" rows="4" placeholder="e.g. What are the top products by sales?" required></textarea><div class="form-footer"><div class="model-field"><label for="model">OLLAMA MODEL</label><input id="model" value="qwen2.5-coder:7b" required spellcheck="false"></div><button id="generate" class="primary" type="submit">Generate SQL <span>→</span></button></div></form></div>
+        <div class="card sql-card"><div class="section-heading"><div><span class="step">02</span><h2>Review your query</h2></div><span class="badge">POSTGRESQL</span></div><p class="helper">Review the generated SQL before running it.</p><pre id="sql" class="sql-block empty">Your generated SQL will appear here.</pre><div id="notes" class="notes" hidden></div><div class="sql-footer"><span class="helper">Queries run with read-only access.</span><button id="run" class="secondary" disabled>Run query <span>↗</span></button></div></div>
+        <div class="card results-card"><div class="section-heading"><div><span class="step">03</span><h2>Results</h2></div><span id="row-count" class="badge">AWAITING QUERY</span></div><div id="results" class="results-empty"><div class="result-icon">▦</div><strong>Your results will show up here</strong><p>Generate and run a query to see your data.</p></div></div>
+      </section>
+      <aside><div class="aside-card"><p class="aside-label">GETTING STARTED</p><h3>A little inspiration.</h3><p>Not sure what to ask? Try one of these questions.</p><div class="examples"><button class="example" type="button">How many completed orders are there?<span>↗</span></button><button class="example" type="button">Which products sold the most units?<span>↗</span></button><button class="example" type="button">Show gross sales by category.<span>↗</span></button></div></div><div class="aside-note"><span>✳</span><p><strong>Good to know</strong><br>AI-generated SQL can make mistakes. Always review your query and results.</p></div></aside>
+    </div><footer>QUERY STUDIO <span>·</span> Built for curious minds</footer>
+  </main><div id="message" class="message" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

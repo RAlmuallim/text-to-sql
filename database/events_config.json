@@ -1,0 +1,4 @@
+{
+  "schema": "event_data",
+  "tables": ["attendees", "events", "registrations", "staff", "tickets", "venues"]
+}
